@@ -68,3 +68,24 @@ func TestCreateMaintenanceWindow_EscapesIdInPath(t *testing.T) {
 	// The '/' must be percent-encoded so the id stays a single path segment.
 	assert.Equal(t, "/api/settings/v2/maintenance/exp%2F..%2F..%2Fevil", gotEscapedPath)
 }
+
+func TestDeleteMaintenanceWindow_StatusHandling(t *testing.T) {
+	status := http.StatusForbidden
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(status)
+		_, _ = w.Write([]byte(`{"error":"forbidden"}`))
+	}))
+	defer srv.Close()
+	spec := Specification{BaseUrl: srv.URL, ApiToken: "X"}
+
+	_, err := spec.DeleteMaintenanceWindow(context.Background(), "mw-1")
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "403")
+	assert.Contains(t, err.Error(), "forbidden")
+
+	// 404: already gone, not an error
+	status = http.StatusNotFound
+	resp, err := spec.DeleteMaintenanceWindow(context.Background(), "mw-1")
+	require.NoError(t, err)
+	assert.Equal(t, http.StatusNotFound, resp.StatusCode)
+}
