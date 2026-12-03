@@ -150,7 +150,15 @@ func DeleteMaintenanceWindow(ctx context.Context, state *CreateMaintenanceWindow
 
 	resp, err := api.DeleteMaintenanceWindow(ctx, *state.MaintenanceWindowId)
 	if err != nil {
-		return nil, extension_kit.ToError(fmt.Sprintf("Failed to delete maintenace window (id %s). Full response: %v", *state.MaintenanceWindowId, resp), err)
+		return nil, extension_kit.ToError(fmt.Sprintf("Failed to delete maintenance window (id %s).", *state.MaintenanceWindowId), err)
+	}
+
+	if resp != nil && resp.StatusCode == http.StatusNotFound {
+		return &action_kit_api.StopResult{
+			Messages: &action_kit_api.Messages{
+				action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Warn), Message: fmt.Sprintf("Maintenance window was already deleted. (id %s)", *state.MaintenanceWindowId)},
+			},
+		}, nil
 	}
 
 	return &action_kit_api.StopResult{
