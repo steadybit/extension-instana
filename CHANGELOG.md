@@ -1,7 +1,13 @@
 # Changelog
 
-## Unreleased
+## v1.1.33
 
+- chore(deps): bump extension-kit to v1.13.1 and discovery-kit SDK to v1.5.1
+- chore(deps): update action_kit_sdk to v1.4.3 and discovery_kit_sdk to v1.5.2
+- chore(deps): update discovery_kit_sdk to v1.5.3
+- chore(deps): update discovery_kit_sdk to v1.6.0
+- chore: fail the maintenance window stop when the delete fails
+- chore: stop passing the unused token to ghcr-cleanup (#112)
 - fix: stopping a maintenance window reports an error if it can't be deleted
 
 ## v1.1.32
