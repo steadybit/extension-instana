@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- fix: stopping a maintenance window reports an error if it can't be deleted
+
 ## v1.1.32
 
 - chore(deps): bump github.com/steadybit/action-kit/go/action_kit_test
