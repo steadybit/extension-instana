@@ -9,6 +9,7 @@
 - chore: fail the maintenance window stop when the delete fails
 - chore: stop passing the unused token to ghcr-cleanup (#112)
 - fix: stopping a maintenance window reports an error if it can't be deleted
+- fix: targets no longer disappear while the extension runs its first discovery after a restart. Until that discovery has finished, the extension tells the agent that it is not ready yet instead of reporting no targets, and the agent keeps the targets it already had. Needs [agent 2.5.1](https://changelog.steadybit.com/#agent-2.5.1) or later.
 
 ## v1.1.32
 
