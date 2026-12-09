@@ -233,7 +233,7 @@ func (m *EventCheckAction) Prepare(ctx context.Context, state *EventCheckState, 
 	applicationPerspectiveId := applicationPerspectiveIds[0]
 	snapshotIds, err := config.Config.GetSnapshotIds(ctx, applicationPerspectiveId)
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to get snapshot-ids from Instana", err)
+		return nil, extension_kit.ToError("Failed to get snapshot IDs from Instana", err)
 	}
 	state.SnapshotIds = make(map[string]bool)
 	for _, snapshotId := range snapshotIds {
