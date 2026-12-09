@@ -42,7 +42,7 @@ func (d *applicationPerspectiveDiscovery) DescribeTarget() discovery_kit_api.Tar
 	return discovery_kit_api.TargetDescription{
 		Id:       ApplicationPerspectiveTargetId,
 		Label:    discovery_kit_api.PluralLabel{One: "Instana application perspective", Other: "Instana application perspectives"},
-		Category: new("monitoring"),
+		Category: new("Monitoring"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(applicationPerspectiveIcon),
 		Table: discovery_kit_api.Table{
