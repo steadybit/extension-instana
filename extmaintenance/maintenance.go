@@ -80,7 +80,7 @@ func (m *CreateMaintenanceWindowAction) Describe() action_kit_api.ActionDescript
 func (m *CreateMaintenanceWindowAction) Prepare(_ context.Context, state *CreateMaintenanceWindowState, request action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	applicationPerspectiveIds := request.Target.Attributes["instana.application.id"]
 	if len(applicationPerspectiveIds) == 0 {
-		return nil, extension_kit.ToError("Target is missing the 'instana.application.id' attribute.", nil)
+		return nil, extension_kit.ToError("Target is missing the 'instana.application.id' attribute", nil)
 	}
 	state.ApplicationPerspectiveId = applicationPerspectiveIds[0]
 	state.ExperimentKey = request.ExecutionContext.ExperimentKey
@@ -131,14 +131,14 @@ func CreateMaintenanceWindow(ctx context.Context, state *CreateMaintenanceWindow
 
 	windowId, _, err := api.CreateMaintenanceWindow(ctx, createRequest)
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to create maintenance window.", err)
+		return nil, extension_kit.ToError("Failed to create maintenance window", err)
 	}
 
 	state.MaintenanceWindowId = windowId
 
 	return &action_kit_api.StartResult{
 		Messages: &action_kit_api.Messages{
-			action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Info), Message: fmt.Sprintf("Maintenance window created. (id %s)", *state.MaintenanceWindowId)},
+			action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Info), Message: fmt.Sprintf("Maintenance window created. (ID %s)", *state.MaintenanceWindowId)},
 		},
 	}, nil
 }
@@ -150,20 +150,20 @@ func DeleteMaintenanceWindow(ctx context.Context, state *CreateMaintenanceWindow
 
 	resp, err := api.DeleteMaintenanceWindow(ctx, *state.MaintenanceWindowId)
 	if err != nil {
-		return nil, extension_kit.ToError(fmt.Sprintf("Failed to delete maintenance window (id %s).", *state.MaintenanceWindowId), err)
+		return nil, extension_kit.ToError(fmt.Sprintf("Failed to delete maintenance window (ID %s)", *state.MaintenanceWindowId), err)
 	}
 
 	if resp != nil && resp.StatusCode == http.StatusNotFound {
 		return &action_kit_api.StopResult{
 			Messages: &action_kit_api.Messages{
-				action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Warn), Message: fmt.Sprintf("Maintenance window was already deleted. (id %s)", *state.MaintenanceWindowId)},
+				action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Warn), Message: fmt.Sprintf("Maintenance window was already deleted. (ID %s)", *state.MaintenanceWindowId)},
 			},
 		}, nil
 	}
 
 	return &action_kit_api.StopResult{
 		Messages: &action_kit_api.Messages{
-			action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Info), Message: fmt.Sprintf("Maintenance window deleted. (id %s)", *state.MaintenanceWindowId)},
+			action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Info), Message: fmt.Sprintf("Maintenance window deleted. (ID %s)", *state.MaintenanceWindowId)},
 		},
 	}, nil
 }

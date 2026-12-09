@@ -168,7 +168,7 @@ func (m *EventCheckAction) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.StateOverTimeWidget{
 				Type:  action_kit_api.ComSteadybitWidgetStateOverTime,
-				Title: "Instana Events",
+				Title: "Instana events",
 				Identity: action_kit_api.StateOverTimeWidgetIdentityConfig{
 					From: "id",
 				},
@@ -211,10 +211,10 @@ func (m *EventCheckAction) Prepare(ctx context.Context, state *EventCheckState, 
 		} else if severityFilter == severityCritical {
 			state.EventSeverityFilter = 10
 		} else {
-			return nil, extension_kit.ToError(fmt.Sprintf("Unknown Event Severity Filter: '%s'.", severityFilter), nil)
+			return nil, extension_kit.ToError(fmt.Sprintf("Unknown event severity filter: '%s'", severityFilter), nil)
 		}
 	} else {
-		return nil, extension_kit.ToError("Event Severity Filter is required.", nil)
+		return nil, extension_kit.ToError("Event severity filter is required", nil)
 	}
 
 	state.EventTypeFilters = extutil.ToStringArray(request.Config["eventTypeFilters"])
@@ -228,12 +228,12 @@ func (m *EventCheckAction) Prepare(ctx context.Context, state *EventCheckState, 
 
 	applicationPerspectiveIds := request.Target.Attributes["instana.application.id"]
 	if len(applicationPerspectiveIds) == 0 {
-		return nil, extension_kit.ToError("Target is missing the 'instana.application.id' attribute.", nil)
+		return nil, extension_kit.ToError("Target is missing the 'instana.application.id' attribute", nil)
 	}
 	applicationPerspectiveId := applicationPerspectiveIds[0]
 	snapshotIds, err := config.Config.GetSnapshotIds(ctx, applicationPerspectiveId)
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to get snapshot-ids from Instana.", err)
+		return nil, extension_kit.ToError("Failed to get snapshot-ids from Instana", err)
 	}
 	state.SnapshotIds = make(map[string]bool)
 	for _, snapshotId := range snapshotIds {
@@ -271,7 +271,7 @@ func EventCheckStatus(ctx context.Context, state *EventCheckState, api EventsApi
 	now := time.Now()
 	events, err := api.GetEvents(ctx, state.Start, now, state.EventTypeFilters)
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to get events from Instana.", err)
+		return nil, extension_kit.ToError("Failed to get events from Instana", err)
 	}
 
 	filteredEvents := make([]types.Event, 0)
@@ -287,13 +287,13 @@ func EventCheckStatus(ctx context.Context, state *EventCheckState, api EventsApi
 	if state.ConditionCheckMode == conditionCheckModeAllTheTime {
 		if state.Condition == conditionNoEvents && len(filteredEvents) > 0 {
 			checkError = new(action_kit_api.ActionKitError{
-				Title:  fmt.Sprintf("No event expected, but %d events found.", len(filteredEvents)),
+				Title:  fmt.Sprintf("No event expected, but %d events found", len(filteredEvents)),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			})
 		}
 		if state.Condition == conditionAtLeastOneEvent && len(filteredEvents) == 0 {
 			checkError = new(action_kit_api.ActionKitError{
-				Title:  "At least one event expected, but no events found.",
+				Title:  "At least one event expected, but no events found",
 				Status: extutil.Ptr(action_kit_api.Failed),
 			})
 		}
@@ -308,12 +308,12 @@ func EventCheckStatus(ctx context.Context, state *EventCheckState, api EventsApi
 		if completed && !state.ConditionCheckSuccess {
 			if state.Condition == conditionNoEvents {
 				checkError = new(action_kit_api.ActionKitError{
-					Title:  "No event expected, but events found.",
+					Title:  "No event expected, but events found",
 					Status: extutil.Ptr(action_kit_api.Failed),
 				})
 			} else if state.Condition == conditionAtLeastOneEvent {
 				checkError = new(action_kit_api.ActionKitError{
-					Title:  "At least one event expected, but no events found.",
+					Title:  "At least one event expected, but no events found",
 					Status: extutil.Ptr(action_kit_api.Failed),
 				})
 			}
