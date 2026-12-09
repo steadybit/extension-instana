@@ -45,8 +45,8 @@ func (m *CreateMaintenanceWindowAction) NewEmptyState() CreateMaintenanceWindowS
 func (m *CreateMaintenanceWindowAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          MaintenanceWindowActionId,
-		Label:       "Create Maintenance Window",
-		Description: "Start a Maintenance Window for a given duration.",
+		Label:       "Create maintenance window",
+		Description: "Start a maintenance window for a given duration.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(maintenanceWindowActionIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
@@ -54,7 +54,7 @@ func (m *CreateMaintenanceWindowAction) Describe() action_kit_api.ActionDescript
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label: "application perspective label",
+					Label: "Application perspective label",
 					Query: "instana.application.label=\"\"",
 				},
 			}),

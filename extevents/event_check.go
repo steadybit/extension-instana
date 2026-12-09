@@ -48,7 +48,7 @@ func (m *EventCheckAction) NewEmptyState() EventCheckState {
 func (m *EventCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          EventCheckActionId,
-		Label:       "Event Check",
+		Label:       "Event check",
 		Description: "Checks for the existence of certain events in Instana.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(eventCheckActionIcon),
@@ -57,7 +57,7 @@ func (m *EventCheckAction) Describe() action_kit_api.ActionDescription {
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label: "application perspective label",
+					Label: "Application perspective label",
 					Query: "instana.application.label=\"\"",
 				},
 			}),
@@ -101,7 +101,7 @@ func (m *EventCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "conditionCheckMode",
-				Label:        "Condition Check Mode",
+				Label:        "Condition check mode",
 				Description:  new("Should the step succeed if the condition is met at least once or all the time?"),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(conditionCheckModeAllTheTime),
@@ -120,8 +120,8 @@ func (m *EventCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "eventSeverityFilter", //-1 = INFO, 5 = WARN, 10 = CRITICAL
-				Label:       "Event Severity Filter",
-				Description: new("Filter Problems by minimum severity."),
+				Label:       "Event severity filter",
+				Description: new("Filter problems by minimum severity."),
 				Type:        action_kit_api.ActionParameterTypeString,
 				Order:       new(4),
 				Required:    new(true),
@@ -145,8 +145,8 @@ func (m *EventCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "eventTypeFilters",
-				Label:       "Event Type Filter",
-				Description: new("Filter Problems by an event type."),
+				Label:       "Event type filter",
+				Description: new("Filter problems by an event type."),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Order:       new(5),
 				Required:    new(true),
@@ -329,7 +329,7 @@ func EventCheckStatus(ctx context.Context, state *EventCheckState, api EventsApi
 func eventsToMetrics(events []types.Event, now time.Time) *action_kit_api.Metrics {
 	var metrics []action_kit_api.Metric
 	for _, event := range events {
-		tooltip := fmt.Sprintf("Event Problem: %s\nEvent Detail: %s\nEvent Type: %s\nEvent Severity: %d\nEntity Name: %s\nEntity Label: %s\nEntity Type: %s", event.Problem, event.Detail, event.Type, event.Severity, event.EntityName, event.EntityLabel, event.EntityType)
+		tooltip := fmt.Sprintf("Event problem: %s\nEvent detail: %s\nEvent type: %s\nEvent severity: %d\nEntity name: %s\nEntity label: %s\nEntity type: %s", event.Problem, event.Detail, event.Type, event.Severity, event.EntityName, event.EntityLabel, event.EntityType)
 		metrics = append(metrics,
 			action_kit_api.Metric{
 				Name: new("instana_events"),
