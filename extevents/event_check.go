@@ -101,8 +101,8 @@ func (m *EventCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "conditionCheckMode",
-				Label:        "Condition check mode",
-				Description:  new("Should the step succeed if the condition is met at least once or all the time?"),
+				Label:        "Check mode",
+				Description:  new("Should the step succeed if the expected state is observed at least once or all the time?"),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(conditionCheckModeAllTheTime),
 				Options: new([]action_kit_api.ParameterOption{
