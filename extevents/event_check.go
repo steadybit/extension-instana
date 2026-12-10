@@ -211,7 +211,7 @@ func (m *EventCheckAction) Prepare(ctx context.Context, state *EventCheckState, 
 		} else if severityFilter == severityCritical {
 			state.EventSeverityFilter = 10
 		} else {
-			return nil, extension_kit.ToError(fmt.Sprintf("Unknown event severity filter: '%s'", severityFilter), nil)
+			return nil, extension_kit.ToError(fmt.Sprintf("Unknown event severity filter: \"%s\"", severityFilter), nil)
 		}
 	} else {
 		return nil, extension_kit.ToError("Event severity filter is required", nil)
@@ -228,7 +228,7 @@ func (m *EventCheckAction) Prepare(ctx context.Context, state *EventCheckState, 
 
 	applicationPerspectiveIds := request.Target.Attributes["instana.application.id"]
 	if len(applicationPerspectiveIds) == 0 {
-		return nil, extension_kit.ToError("Target is missing the 'instana.application.id' attribute", nil)
+		return nil, extension_kit.ToError("Target is missing the \"instana.application.id\" attribute", nil)
 	}
 	applicationPerspectiveId := applicationPerspectiveIds[0]
 	snapshotIds, err := config.Config.GetSnapshotIds(ctx, applicationPerspectiveId)
