@@ -121,7 +121,7 @@ func (m *EventCheckAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:        "eventSeverityFilter", //-1 = INFO, 5 = WARN, 10 = CRITICAL
 				Label:       "Event severity filter",
-				Description: new("Filter problems by minimum severity."),
+				Description: new("Filter events by minimum severity."),
 				Type:        action_kit_api.ActionParameterTypeString,
 				Order:       new(4),
 				Required:    new(true),
@@ -146,7 +146,7 @@ func (m *EventCheckAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:        "eventTypeFilters",
 				Label:       "Event type filter",
-				Description: new("Filter problems by an event type."),
+				Description: new("Filter events by event type."),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Order:       new(5),
 				Required:    new(true),
