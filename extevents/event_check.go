@@ -101,7 +101,7 @@ func (m *EventCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "conditionCheckMode",
-				Label:        "Condition check mode",
+				Label:        "Check mode",
 				Description:  new("Should the step succeed if the condition is met at least once or all the time?"),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(conditionCheckModeAllTheTime),
@@ -121,7 +121,7 @@ func (m *EventCheckAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:        "eventSeverityFilter", //-1 = INFO, 5 = WARN, 10 = CRITICAL
 				Label:       "Event severity filter",
-				Description: new("Filter problems by minimum severity."),
+				Description: new("Filter events by minimum severity."),
 				Type:        action_kit_api.ActionParameterTypeString,
 				Order:       new(4),
 				Required:    new(true),
@@ -146,7 +146,7 @@ func (m *EventCheckAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:        "eventTypeFilters",
 				Label:       "Event type filter",
-				Description: new("Filter problems by an event type."),
+				Description: new("Filter events by event type."),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Order:       new(5),
 				Required:    new(true),
@@ -211,7 +211,7 @@ func (m *EventCheckAction) Prepare(ctx context.Context, state *EventCheckState, 
 		} else if severityFilter == severityCritical {
 			state.EventSeverityFilter = 10
 		} else {
-			return nil, extension_kit.ToError(fmt.Sprintf("Unknown event severity filter: '%s'", severityFilter), nil)
+			return nil, extension_kit.ToError(fmt.Sprintf("Unknown event severity filter: \"%s\"", severityFilter), nil)
 		}
 	} else {
 		return nil, extension_kit.ToError("Event severity filter is required", nil)
@@ -228,7 +228,7 @@ func (m *EventCheckAction) Prepare(ctx context.Context, state *EventCheckState, 
 
 	applicationPerspectiveIds := request.Target.Attributes["instana.application.id"]
 	if len(applicationPerspectiveIds) == 0 {
-		return nil, extension_kit.ToError("Target is missing the 'instana.application.id' attribute", nil)
+		return nil, extension_kit.ToError("Target is missing the \"instana.application.id\" attribute", nil)
 	}
 	applicationPerspectiveId := applicationPerspectiveIds[0]
 	snapshotIds, err := config.Config.GetSnapshotIds(ctx, applicationPerspectiveId)
