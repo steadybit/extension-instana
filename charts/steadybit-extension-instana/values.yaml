@@ -3,7 +3,7 @@
 # Declare variables to be passed into your templates.
 
 instana:
-  # instana.baseUrl -- The base url for the Instana, like "https://unit-example.instana.io"
+  # instana.baseUrl -- The base URL of Instana, like "https://unit-example.instana.io"
   baseUrl: ""
   # instana.apiToken -- The API Token used to access the Instana API.
   apiToken: ""
