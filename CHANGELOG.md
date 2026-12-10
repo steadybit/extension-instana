@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: the event check's "Check mode" description asks whether the condition is met at least once or all the time
 - fix: texts quote values and labels with double quotes instead of single quotes
 - fix: the check mode parameter is called "Check mode", like in the other checks
 - fix: the event check's filter descriptions said "problems" instead of "events"
