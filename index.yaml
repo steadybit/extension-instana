@@ -9,6 +9,32 @@ entries:
           url: https://hub.steadybit.com
     apiVersion: v2
     appVersion: v1.1.36
+    created: "2026-12-28T15:55:10.667298087Z"
+    dependencies:
+    - name: extensionlib
+      repository: https://steadybit.github.io/helm-charts
+      version: ^1.7.0
+    description: Steadybit instana extension Helm chart for Kubernetes.
+    digest: a42bdbf664eaaf08be06ae480cc19068441c431994d3130a2abd6c23c9bd03b2
+    home: https://www.steadybit.com/
+    icon: https://steadybit-website-assets.s3.amazonaws.com/logo-symbol-transparent.png
+    maintainers:
+    - email: daniel.reuter@steadybit.com
+      name: reuda
+    name: steadybit-extension-instana
+    sources:
+    - https://github.com/steadybit/extension-instana
+    urls:
+    - https://github.com/steadybit/extension-instana/releases/download/steadybit-extension-instana-1.1.50/steadybit-extension-instana-1.1.50.tgz
+    version: 1.1.50
+  - annotations:
+      artifacthub.io/links: |-
+        - name: Steadybit website
+          url: https://www.steadybit.com
+        - name: Steadybit reliability hub
+          url: https://hub.steadybit.com
+    apiVersion: v2
+    appVersion: v1.1.36
     created: "2026-12-28T06:16:35.899389099Z"
     dependencies:
     - name: extensionlib
@@ -1459,4 +1485,4 @@ entries:
     urls:
     - https://github.com/steadybit/extension-instana/releases/download/steadybit-extension-instana-1.0.0/steadybit-extension-instana-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-28T06:16:35.900123614Z"
+generated: "2026-12-28T15:55:10.667551679Z"
